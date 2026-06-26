@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>FLUX | Where AI Workflows Flow Naturally.</title>
+    <meta name="title" content="FLUX | Where AI Workflows Flow Naturally." />
+    <meta name="description" content="Flux is the enterprise AI automation platform. Orchestrate workflows, automate business operations, analyze live BI, and deploy autonomous AI agents with premium speed and safety." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://flux-ai.io" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flux-ai.io" />
+    <meta property="og:title" content="FLUX | Where AI Workflows Flow Naturally." />
+    <meta property="og:description" content="Flux is the enterprise AI automation platform. Orchestrate workflows, automate business operations, analyze live BI, and deploy autonomous AI agents with premium speed and safety." />
+    <meta property="og:image" content="https://flux-ai.io/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://flux-ai.io" />
+    <meta property="twitter:title" content="FLUX | Where AI Workflows Flow Naturally." />
+    <meta property="twitter:description" content="Flux is the enterprise AI automation platform. Orchestrate workflows, automate business operations, analyze live BI, and deploy autonomous AI agents with premium speed and safety." />
+    <meta property="twitter:image" content="https://flux-ai.io/og-image.jpg" />
+
+    <!-- Google Fonts Preconnect and Load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "FLUX",
+          "operatingSystem": "All",
+          "applicationCategory": "BusinessApplication",
+          "description": "Flux is an enterprise AI automation platform that enables companies to orchestrate workflows, automate repetitive business operations, analyze live business intelligence, and deploy AI agents without complexity.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the difference between a static node and an autonomous agent?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A static node executes a fixed, predefined logic command or API request under precise settings. An autonomous agent uses model reasoning to evaluate unstructured payload context dynamically and make real-time decisions on which paths or nodes to trigger next."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does FLUX support SAML/SSO and enterprise security policies?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The FLUX console supports SAML, OIDC, and custom Single Sign-On (SSO) protocols. Our platform compiles pipelines into isolated sandboxes with detailed audit trails, role-based access controls (RBAC), and encryption at rest, keeping workflows SOC2 and HIPAA compliant."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does self-healing pipeline recovery operate during API failures?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When a target node or third-party API fails or returns a 5xx error, FLUX halts the immediate chain step. It verifies your validation schema, attempts exponential backoff retries, and, if unresolved, seamlessly routes data to fallback systems while logging notifications to your Slack ops channel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a cold-start delay for serverless edge deployments?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "None. Workflows are compiled into highly optimized WebAssembly modules and distributed globally on Cloudflare edge clusters. This ensures execution latency under 124ms with 0ms cold starts, even during massive traffic spikes."
+              }
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
