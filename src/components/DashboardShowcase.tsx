@@ -1,13 +1,11 @@
-import { useState, useEffect, memo, useRef } from 'react';
+import { useState, memo, lazy, Suspense } from 'react';
 import { Terminal, Network, Cpu, AreaChart, Play, Pause, RefreshCw, Send, Shield, Zap } from 'lucide-react';
+import { TelemetryGrid, TelemetryToolbar, ErrorBoundary } from '../core';
 
-interface LogMessage {
-  id: string;
-  time: string;
-  agent: string;
-  status: 'info' | 'success' | 'warn';
-  message: string;
-}
+const AnalyticsOverlay = lazy(() =>
+  import('../core/components/AnalyticsOverlay').then((m) => ({ default: m.AnalyticsOverlay }))
+);
+
 
 interface Agent {
   id: string;
@@ -20,14 +18,6 @@ interface Agent {
 export const DashboardShowcase = memo(function DashboardShowcase() {
   const [activeTab, setActiveTab] = useState<'overview' | 'orchestrator' | 'agents' | 'analytics'>('overview');
   
-  const [logs, setLogs] = useState<LogMessage[]>([
-    { id: '1', time: '15:23:33', agent: 'SysHook', status: 'info', message: 'Webhook listener registered on /v1/events' },
-    { id: '2', time: '15:23:35', agent: 'LeadScout', status: 'info', message: 'LeadScout agent activated. Scanning incoming queue...' },
-    { id: '3', time: '15:23:36', agent: 'LeadScout', status: 'success', message: 'Identified 3 qualified prospects (Vercel, Stripe, Linear)' },
-    { id: '4', time: '15:23:37', agent: 'ReasoningEngine', status: 'info', message: 'Enriching prospect metadata via LinkedIn APIs' },
-    { id: '5', time: '15:23:39', agent: 'ActionRouter', status: 'success', message: 'CRM records updated. HubSpot sync successful.' },
-  ]);
-  
   const [agents, setAgents] = useState<Agent[]>([
     { id: 'a1', name: 'LeadScout v2.1', role: 'Sales Enrichment', status: 'active', efficiency: 98.4 },
     { id: 'a2', name: 'InvoiceGen v1.0', role: 'Finance Automation', status: 'idle', efficiency: 100.0 },
@@ -36,45 +26,7 @@ export const DashboardShowcase = memo(function DashboardShowcase() {
   ]);
 
   const [selectedNode, setSelectedNode] = useState<string>('node-1');
-  const terminalLogboxRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (activeTab !== 'overview') return;
-
-    const agentsList = ['SysHook', 'LeadScout', 'ReasoningEngine', 'ActionRouter', 'TriageBot'];
-    const messages = [
-      'Ingested new payload from segment.io webhooks',
-      'Optimizing query pathways for faster response times',
-      'Generated summary vectors for unstructured feedback logs',
-      'Dispatched Slack notify alert to sales-ops channels',
-      'Synchronized Elasticsearch telemetry logs with backup node',
-      'Analyzing live traffic density. Load balancer scale verified',
-    ];
-    const statuses: ('info' | 'success' | 'warn')[] = ['info', 'success', 'info', 'success', 'info', 'warn'];
-
-    const interval = setInterval(() => {
-      const now = new Date();
-      const timeStr = now.toTimeString().split(' ')[0];
-      const newLog: LogMessage = {
-        id: Math.random().toString(),
-        time: timeStr,
-        agent: agentsList[Math.floor(Math.random() * agentsList.length)],
-        status: statuses[Math.floor(Math.random() * statuses.length)],
-        message: messages[Math.floor(Math.random() * messages.length)],
-      };
-
-      setLogs((prev) => [...prev.slice(-14), newLog]);
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, [activeTab]);
-
-  useEffect(() => {
-    const logbox = terminalLogboxRef.current;
-    if (logbox) {
-      logbox.scrollTop = logbox.scrollHeight;
-    }
-  }, [logs]);
+  const [isAnalyticsOpen, setIsAnalyticsOpen] = useState(false);
 
   const toggleAgentStatus = (id: string) => {
     setAgents((prev) =>
@@ -175,23 +127,16 @@ export const DashboardShowcase = memo(function DashboardShowcase() {
                     </span>
                   </div>
                   
-                  {/* Console scrollbox */}
-                  <div 
-                    className="terminal-logbox" 
-                    ref={terminalLogboxRef}
-                    aria-live="polite"
-                    aria-atomic="false"
-                  >
-                    {logs.map((log) => (
-                      <div key={log.id} className="log-line">
-                        <span className="log-time">{log.time}</span>
-                        <span className="log-agent">[{log.agent}]</span>
-                        <span className={`log-badge log-badge-${log.status}`}>
-                          {log.status}
-                        </span>
-                        <span className="log-txt">{log.message}</span>
-                      </div>
-                    ))}
+                  {/* Controls Toolbar */}
+                  <ErrorBoundary fallbackName="TelemetryToolbar">
+                    <TelemetryToolbar onOpenAnalytics={() => setIsAnalyticsOpen(true)} />
+                  </ErrorBoundary>
+
+                  {/* Console scrollbox (High-performance TelemetryGrid) */}
+                  <div style={{ height: '350px', width: '100%', marginTop: '0.5rem' }}>
+                    <ErrorBoundary fallbackName="TelemetryGrid">
+                      <TelemetryGrid />
+                    </ErrorBoundary>
                   </div>
                 </div>
 
@@ -523,6 +468,12 @@ export const DashboardShowcase = memo(function DashboardShowcase() {
         </div>
 
       </div>
+      {/* Business Intelligence Analytics Overlay Modal */}
+      <ErrorBoundary fallbackName="AnalyticsOverlay">
+        <Suspense fallback={null}>
+          <AnalyticsOverlay isOpen={isAnalyticsOpen} onClose={() => setIsAnalyticsOpen(false)} />
+        </Suspense>
+      </ErrorBoundary>
     </section>
   );
 });

@@ -10,8 +10,16 @@ import { Testimonials } from './components/Testimonials';
 import { FAQ } from './components/FAQ';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
+import { useEffect } from 'react';
+import { streamController, MetricsPanel } from './core';
 
 function App() {
+  useEffect(() => {
+    streamController.start();
+    return () => {
+      streamController.stop();
+    };
+  }, []);
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -62,6 +70,9 @@ function App() {
 
       {/* Footer Container */}
       <Footer />
+
+      {/* Development Diagnostics HUD */}
+      <MetricsPanel />
     </>
   );
 }
